@@ -87,3 +87,33 @@
 - Préparer le contrat public minimal de T1.3 en parallèle, sans exposer de types Tiptap.
 
 ---
+
+## [2026-05-20 23:40] — Session #2 — Codex
+
+### Tickets touchés
+- ✅ T1.1 — Définir `EditorAdapter` dans `src/adapters/`
+
+### Ce qui a été fait
+- Création de `packages/editor/src/adapters/EditorAdapter.ts`.
+- Définition du contrat interne Tiptap-free : lifecycle, contenu, état, commandes, events et options de mount/update.
+- Ajout d'un test Vitest qui valide qu'un adapter mock satisfait le contrat et qu'aucun import `@tiptap/*` n'existe dans la frontière adapter.
+
+### Bugs rencontrés et solutions
+- **Bug** : le test source utilisait `import.meta.url`, mal résolu dans l'environnement Vitest.
+  - **Cause** : URL non `file:` dans ce contexte de test.
+  - **Solution** : lecture via `process.cwd()` et `path.join`.
+  - **Fichier** : `packages/editor/tests/adapters/EditorAdapter.test.ts`
+
+### Décisions hors-CDC
+- Utilisation d'une API interne de commandes génériques (`runCommand`, `canRunCommand`, `isCommandActive`) plutôt qu'une méthode par commande de toolbar.
+  - **Justification** : conserve une frontière interne compacte et évite de figer trop tôt l'organisation des boutons Phase 1.
+  - **Réversibilité** : ajouter des helpers spécialisés au-dessus du contrat ou étendre l'union `EditorAdapterCommandName`.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- Démarrer T1.2 : implémenter `TiptapAdapter` derrière l'interface, sans exposition publique de l'instance Tiptap.
+- Puis consolider T1.3 : types publics complets avec JSDoc.
+
+---
