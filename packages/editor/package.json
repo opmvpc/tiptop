@@ -1,0 +1,45 @@
+{
+  "name": "@opmvpc/tiptop",
+  "version": "0.0.0",
+  "description": "Drop-in Vue WYSIWYG editor with a stable API over Tiptap.",
+  "type": "module",
+  "private": false,
+  "sideEffects": [
+    "./dist/style.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:no-tiptap-leak": "node ./scripts/check-no-tiptap-leak.mjs"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/vue-3": "^3.0.0",
+    "vue": "^3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    }
+  },
+  "devDependencies": {}
+}

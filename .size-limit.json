@@ -1,0 +1,7 @@
+[
+  {
+    "name": "editor",
+    "path": "packages/editor/dist/index.mjs",
+    "limit": "20 KB"
+  }
+]

@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.turbo
+.DS_Store
+*.local
+playwright-report
+test-results
+docs/.vitepress/cache
+docs/.vitepress/dist
+playground/dist
+packages/editor/dist
