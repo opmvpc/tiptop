@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs"
-import { readdir, readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { findTiptapLeaks } from "./check-no-tiptap-leak-core.mjs"
 
 const distDir = fileURLToPath(new URL("../dist", import.meta.url))
 
@@ -10,19 +9,13 @@ if (!existsSync(distDir)) {
   process.exit(0)
 }
 
-const files = await readdir(distDir, { recursive: true })
-const declarationFiles = files.filter((file) => file.endsWith(".d.ts"))
-const leaks = []
-
-for (const file of declarationFiles) {
-  const content = await readFile(join(distDir, file), "utf8")
-  if (content.includes("@tiptap/")) {
-    leaks.push(file)
-  }
-}
+const leaks = await findTiptapLeaks(distDir)
 
 if (leaks.length > 0) {
-  console.error(`Tiptap types leaked in public declarations: ${leaks.join(", ")}`)
+  console.error("Tiptap types leaked in public declarations:")
+  for (const leak of leaks) {
+    console.error(`- ${leak.filePath} (${leak.patterns.join(", ")})`)
+  }
   process.exit(1)
 }
 
