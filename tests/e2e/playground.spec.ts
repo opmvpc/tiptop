@@ -9,7 +9,7 @@ test("playground renders the editor shell", async ({ page }) => {
 test("playground syncs typed editor content to v-model output", async ({ page }) => {
   await page.goto("/")
 
-  const editor = page.locator("[contenteditable='true']")
+  const editor = page.locator(".tiptop-editor__content [contenteditable]")
   await editor.fill("Hello from Playwright")
 
   await expect(page.getByTestId("editor-output")).toContainText("<p>Hello from Playwright</p>")

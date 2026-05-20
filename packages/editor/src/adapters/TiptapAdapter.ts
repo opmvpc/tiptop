@@ -1,5 +1,5 @@
 import { type Content, Editor as TiptapEditor } from "@tiptap/core"
-import StarterKit from "@tiptap/starter-kit"
+import { createPresetExtensions } from "../presets"
 import type { EditorContent, EditorOutputFormat } from "../types/public"
 import type {
   EditorAdapter,
@@ -33,7 +33,10 @@ export class TiptapAdapter implements EditorAdapter {
 
     this.editor = new TiptapEditor({
       element: options.element,
-      extensions: [StarterKit],
+      extensions: createPresetExtensions({
+        preset: options.preset,
+        placeholder: options.placeholder,
+      }),
       content: this.toTiptapContent(options.content),
       editable: options.editable,
       autofocus: options.autofocus,
@@ -223,11 +226,15 @@ export class TiptapAdapter implements EditorAdapter {
       case "clearFormatting":
         return chain.unsetAllMarks().clearNodes().run()
       case "underline":
+        return chain.toggleUnderline().run()
       case "link":
+        return payload?.href ? chain.setLink({ href: payload.href }).run() : false
       case "image":
+        return payload?.src ? chain.setImage({ src: payload.src, alt: payload.alt }).run() : false
       case "table":
+        return chain.insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
       case "textAlign":
-        return false
+        return chain.setTextAlign(payload?.align ?? "left").run()
     }
   }
 
@@ -250,6 +257,7 @@ export class TiptapAdapter implements EditorAdapter {
       case "italic":
       case "strike":
       case "code":
+      case "underline":
       case "blockquote":
         return command
       case "bulletList":
@@ -257,7 +265,6 @@ export class TiptapAdapter implements EditorAdapter {
       case "orderedList":
         return "orderedList"
       case "heading":
-      case "underline":
       case "link":
       case "image":
       case "table":

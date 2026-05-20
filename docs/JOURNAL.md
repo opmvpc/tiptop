@@ -310,3 +310,51 @@
 - T1.9 : layout `top` plus réaliste et responsive.
 
 ---
+
+## [2026-05-21 00:30] — Session #8 — Codex
+
+### Tickets touchés
+- ✅ T1.8 — Preset `cms` : registry des extensions Tiptap
+
+### Ce qui a été fait
+- Installation des extensions Tiptap v3 nécessaires au preset `cms`.
+- Création de `src/presets/cms.ts` et `src/presets/index.ts`.
+- Le `TiptapAdapter` consomme maintenant `createPresetExtensions()` au lieu d'instancier ses extensions en dur.
+- Le preset `cms` enregistre StarterKit, Link, Image, Table, Underline, TextAlign, CodeBlockLowlight, Placeholder et CharacterCount.
+- Ajout de tests de registry et extension des tests adapter pour les commandes `underline` et `image`.
+- Passage de `preset` dans les options de mount depuis `<Editor>` et `useEditor()`.
+- Ajustement du E2E Firefox pour cibler `[contenteditable]` sans supposer la valeur exacte de l'attribut.
+
+### Bugs rencontrés et solutions
+- **Bug** : `@tiptap/extension-table` expose `Table` en export nommé.
+  - **Cause** : import default invalide.
+  - **Solution** : `import { Table } from "@tiptap/extension-table"`.
+
+- **Bug** : `StarterKit` v3 doublonnait `link` et `underline` avec nos extensions explicites.
+  - **Cause** : ces extensions sont incluses par StarterKit.
+  - **Solution** : configuration `StarterKit.configure({ link: false, underline: false, codeBlock: false })`.
+
+- **Bug** : `lowlight/common` faisait dépasser le budget size.
+  - **Cause** : import de nombreuses grammaires de coloration.
+  - **Solution** : `createLowlight()` sans grammaires préchargées en Phase 1.
+
+- **Bug** : le test E2E Firefox attendait `contenteditable='true'`.
+  - **Cause** : la valeur exacte de l'attribut n'est pas fiable cross-browser.
+  - **Solution** : ciblage `.tiptop-editor__content [contenteditable]`.
+
+### Décisions hors-CDC
+- Size Limit ignore les peer dependencies externalisées (`@tiptap/*`, `lowlight`, `vue`) pour mesurer le poids propre du package.
+  - **Justification** : la lib externalise ces dépendances; le budget final par preset sera raffiné en T4.15.
+  - **Réversibilité** : retirer `ignore` en T4.15 et créer des entrées de size-limit dédiées par preset.
+- Le preset `dashboard` et `comment` pointent encore vers `cms` dans le registry.
+  - **Justification** : ils sont hors Phase 1 et auront leurs propres registries en Phase 2.
+  - **Réversibilité** : remplacer les branches correspondantes en T2.1/T2.2.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.9 : layout `top` responsive.
+- T1.10/T1.11 : premiers boutons toolbar branchés sur les commandes adapter.
+
+---
