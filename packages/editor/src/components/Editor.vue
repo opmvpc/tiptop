@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import type { EditorAPI, EditorProps } from "../types/public"
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
+import type { EditorAdapterChangePayload } from "../adapters/EditorAdapter"
+import { TiptapAdapter } from "../adapters/TiptapAdapter"
+import type { EditorAPI, EditorChangePayload, EditorContent, EditorProps } from "../types/public"
 
-withDefaults(defineProps<EditorProps>(), {
+const props = withDefaults(defineProps<EditorProps>(), {
   modelValue: "",
   preset: "cms",
   layout: "top",
@@ -16,22 +19,121 @@ withDefaults(defineProps<EditorProps>(), {
   sanitize: true,
 })
 
-const api: EditorAPI = {
-  focus: () => {},
-  blur: () => {},
-  clear: () => {},
-  getContent: () => "",
-  setContent: () => {},
-  getCharacterCount: () => 0,
-  getWordCount: () => 0,
-  isEmpty: () => true,
-  isFocused: () => false,
-  canUndo: () => false,
-  canRedo: () => false,
-  undo: () => {},
-  redo: () => {},
-  destroy: () => {},
+const emit = defineEmits<{
+  "update:modelValue": [value: EditorContent]
+  change: [payload: EditorChangePayload]
+  focus: [event: FocusEvent]
+  blur: [event: FocusEvent]
+  ready: [api: EditorAPI]
+}>()
+
+const editorElement = ref<HTMLElement | null>(null)
+const adapter = new TiptapAdapter()
+const isMounted = ref(false)
+const isApplyingExternalContent = ref(false)
+
+const isEditable = computed(() => props.editable && !props.disabled)
+
+const getAdapterContent = () => adapter.getContent(props.output)
+
+const emitCurrentContent = (changePayload?: EditorAdapterChangePayload) => {
+  const content = changePayload?.content ?? getAdapterContent()
+  emit("update:modelValue", content)
+
+  if (changePayload) {
+    emit("change", changePayload)
+  }
 }
+
+const api: EditorAPI = {
+  focus: (position) => adapter.focus(position),
+  blur: () => adapter.blur(),
+  clear: () => {
+    adapter.clear()
+    emitCurrentContent()
+  },
+  getContent: (format) => adapter.getContent(format ?? props.output),
+  setContent: (content, format) => {
+    adapter.setContent(content, format ?? props.output)
+    emitCurrentContent()
+  },
+  getCharacterCount: () => adapter.getState().charCount,
+  getWordCount: () => adapter.getState().wordCount,
+  isEmpty: () => adapter.getState().isEmpty,
+  isFocused: () => adapter.getState().isFocused,
+  canUndo: () => adapter.getState().canUndo,
+  canRedo: () => adapter.getState().canRedo,
+  undo: () => {
+    adapter.undo()
+    emitCurrentContent()
+  },
+  redo: () => {
+    adapter.redo()
+    emitCurrentContent()
+  },
+  destroy: () => adapter.destroy(),
+}
+
+adapter.on("change", (payload) => {
+  if (isApplyingExternalContent.value) {
+    return
+  }
+
+  emitCurrentContent(payload)
+})
+adapter.on("focus", (event) => emit("focus", event))
+adapter.on("blur", (event) => emit("blur", event))
+
+onMounted(() => {
+  if (!editorElement.value) {
+    return
+  }
+
+  adapter.mount({
+    element: editorElement.value,
+    content: props.modelValue,
+    format: props.output,
+    editable: isEditable.value,
+    autofocus: props.autofocus,
+    placeholder: props.placeholder,
+  })
+
+  isMounted.value = true
+  emit("ready", api)
+})
+
+onBeforeUnmount(() => {
+  adapter.destroy()
+})
+
+watch(
+  () => props.modelValue,
+  async (nextValue) => {
+    if (!isMounted.value || nextValue === getAdapterContent()) {
+      return
+    }
+
+    isApplyingExternalContent.value = true
+    adapter.setContent(nextValue, props.output)
+    await nextTick()
+    isApplyingExternalContent.value = false
+  },
+)
+
+watch(isEditable, (editable) => {
+  if (isMounted.value) {
+    adapter.updateOptions({ editable })
+  }
+})
+
+watch(
+  () => props.placeholder,
+  (placeholder) => {
+    if (isMounted.value) {
+      adapter.updateOptions({ placeholder })
+    }
+  },
+)
 
 defineExpose(api)
 </script>
@@ -42,8 +144,7 @@ defineExpose(api)
       <span class="tiptop-editor__toolbar-placeholder">Tiptop</span>
     </div>
     <div class="tiptop-editor__surface">
-      <p v-if="!modelValue" class="tiptop-editor__placeholder">{{ placeholder }}</p>
-      <div v-else class="tiptop-editor__content">{{ modelValue }}</div>
+      <div ref="editorElement" class="tiptop-editor__content" />
     </div>
   </div>
 </template>

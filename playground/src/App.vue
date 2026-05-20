@@ -14,5 +14,10 @@ const content = ref("")
     </section>
 
     <Editor v-model="content" preset="cms" layout="top" theme="system" placeholder="Start writing..." />
+
+    <section class="playground__preview" aria-label="HTML output">
+      <h2>HTML output</h2>
+      <pre data-testid="editor-output">{{ content }}</pre>
+    </section>
   </main>
 </template>

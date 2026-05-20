@@ -107,8 +107,10 @@ export class TiptapAdapter implements EditorAdapter {
     return editor.getHTML()
   }
 
-  setContent(content: EditorContent): void {
-    this.requireEditor().commands.setContent(this.toTiptapContent(content), {
+  setContent(content: EditorContent, format?: EditorOutputFormat): void {
+    const normalizedContent =
+      format === "json" && typeof content !== "string" ? content.content : content
+    this.requireEditor().commands.setContent(this.toTiptapContent(normalizedContent), {
       emitUpdate: false,
     })
   }
@@ -267,7 +269,7 @@ export class TiptapAdapter implements EditorAdapter {
     }
   }
 
-  private toTiptapContent(content: EditorContent): Content {
+  private toTiptapContent(content: EditorContent | Record<string, unknown>): Content {
     return content as Content
   }
 
