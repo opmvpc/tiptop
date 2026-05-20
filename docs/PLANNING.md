@@ -58,9 +58,9 @@
 | T1.6 | v-model bidirectionnel (HTML par défaut en Phase 1) | ✅ | ⬜ | |
 | T1.7 | Composable `useEditor()` pour mode headless | ✅ | ⬜ | |
 | T1.8 | Preset `cms` : registry des extensions Tiptap (StarterKit, Link, Image, Table, Underline, TextAlign, CodeBlock+lowlight, Placeholder, CharacterCount) | ✅ | ⬜ | |
-| T1.9 | Layout `top` : barre fixe au-dessus, responsive horizontal scroll | ⬜ | ⬜ | |
-| T1.10 | Boutons toolbar : Bold, Italic, Underline, Strike, Code | ⬜ | ⬜ | |
-| T1.11 | Boutons toolbar : Headings (H1-H3), Blockquote, BulletList, OrderedList | ⬜ | ⬜ | |
+| T1.9 | Layout `top` : barre fixe au-dessus, responsive horizontal scroll | ✅ | ⬜ | |
+| T1.10 | Boutons toolbar : Bold, Italic, Underline, Strike, Code | ✅ | ⬜ | |
+| T1.11 | Boutons toolbar : Headings (H1-H3), Blockquote, BulletList, OrderedList | ✅ | ⬜ | |
 | T1.12 | Boutons toolbar : Link (avec popover input URL), Image (avec popover URL ou file picker) | ⬜ | ⬜ | |
 | T1.13 | Boutons toolbar : Table (insertion + ajout/suppr lignes/colonnes via menu contextuel) | ⬜ | ⬜ | |
 | T1.14 | Boutons toolbar : Undo, Redo, TextAlign, ClearFormatting | ⬜ | ⬜ | |

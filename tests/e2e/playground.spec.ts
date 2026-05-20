@@ -14,3 +14,12 @@ test("playground syncs typed editor content to v-model output", async ({ page })
 
   await expect(page.getByTestId("editor-output")).toContainText("<p>Hello from Playwright</p>")
 })
+
+test("playground applies bold formatting from the toolbar", async ({ page }) => {
+  await page.goto("/")
+
+  await page.getByRole("button", { name: "Bold" }).click()
+  await page.locator(".tiptop-editor__content [contenteditable]").fill("Bold text")
+
+  await expect(page.getByTestId("editor-output")).toContainText("<p><strong>Bold text</strong></p>")
+})

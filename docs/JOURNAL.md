@@ -358,3 +358,42 @@
 - T1.10/T1.11 : premiers boutons toolbar branchés sur les commandes adapter.
 
 ---
+
+## [2026-05-21 00:35] — Session #9 — Codex
+
+### Tickets touchés
+- ✅ T1.9 — Layout `top`
+- ✅ T1.10 — Boutons Bold, Italic, Underline, Strike, Code
+- ✅ T1.11 — Boutons Headings, Blockquote, BulletList, OrderedList
+
+### Ce qui a été fait
+- Ajout d'une toolbar `top` scrollable horizontalement avec scroll snap.
+- Ajout des boutons inline : Bold, Italic, Underline, Strike, Code.
+- Ajout des boutons bloc : H1, H2, H3, Blockquote, Bullet list, Ordered list.
+- Les boutons reflètent `aria-pressed`, l'état actif et l'état disabled via l'adapter.
+- Ajout de styles toolbar dédiés dans `themes/style.css`.
+- Ajout d'un test component pour vérifier le rendu des boutons.
+- Ajout d'un E2E cross-browser qui clique Bold, saisit du texte et vérifie le HTML `<strong>`.
+
+### Bugs rencontrés et solutions
+- **Bug** : l'E2E échouait contre un ancien serveur preview sur le port 4173.
+  - **Cause** : process Node/Vite preview stale laissé par une inspection manuelle.
+  - **Solution** : arrêt du process puis relance de `pnpm test:e2e`; les 9 tests passent.
+
+- **Bug** : Biome ne détectait pas l'usage template direct de `topToolbarItems`.
+  - **Cause** : limite d'analyse des imports utilisés uniquement dans le template Vue.
+  - **Solution** : assignation runtime `const toolbarItems = topToolbarItems` côté script.
+
+### Décisions hors-CDC
+- Les boutons utilisent des labels textuels compacts (`B`, `I`, `H1`, etc.) avec `aria-label`.
+  - **Justification** : lucide n'est pas encore une dépendance du package; ces contrôles restent accessibles et testables.
+  - **Réversibilité** : remplacer les labels par des icônes au moment de durcir le design system toolbar.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.12 : Link et Image via contrôles de toolbar.
+- T1.13 : Table insertion et commandes de base.
+
+---
