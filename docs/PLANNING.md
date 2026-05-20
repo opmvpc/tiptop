@@ -52,7 +52,7 @@
 |---|---|---|---|---|
 | T1.1 | Définir `EditorAdapter` (interface d'abstraction Tiptap) dans `src/adapters/` | ✅ | ⬜ | Point critique pour le découplage |
 | T1.2 | Implémentation `TiptapAdapter` qui wrap Tiptap v3 (sealed, jamais exposé) | ✅ | ⬜ | |
-| T1.3 | Types publics dans `src/types/public.ts` (EditorAPI, props, events, payload) | ⬜ | ⬜ | Aucun type Tiptap importé ici |
+| T1.3 | Types publics dans `src/types/public.ts` (EditorAPI, props, events, payload) | ✅ | ⬜ | Aucun type Tiptap importé ici |
 | T1.4 | Script CI `scripts/check-no-tiptap-leak.ts` qui scanne `dist/*.d.ts` | ⬜ | ⬜ | Fail si import `@tiptap/*` détecté |
 | T1.5 | Composant `<Editor>` Vue 3 avec `<script setup>` + `defineExpose` de `EditorAPI` | ⬜ | ⬜ | |
 | T1.6 | v-model bidirectionnel (HTML par défaut en Phase 1) | ⬜ | ⬜ | |
