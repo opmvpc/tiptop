@@ -29,20 +29,20 @@
 
 | ID | Tâche | Statut | Validé | Notes |
 |---|---|---|---|---|
-| T0.1 | Init monorepo pnpm + turborepo, structure `packages/editor`, `playground`, `docs` | ⬜ | ⬜ | |
-| T0.2 | Config Biome (lint + format unifié), `biome.json` à la racine | ⬜ | ⬜ | |
-| T0.3 | Config TypeScript strict avec `noUncheckedIndexedAccess`, `tsconfig.base.json` partagé | ⬜ | ⬜ | |
-| T0.4 | Setup Vitest avec coverage v8, config dans `packages/editor` | ⬜ | ⬜ | |
-| T0.5 | Setup Playwright avec projets Chromium/Firefox/WebKit | ⬜ | ⬜ | |
-| T0.6 | Vite library mode pour `packages/editor` (ESM + CJS + dts) | ⬜ | ⬜ | |
-| T0.7 | Squelette VitePress dans `docs/` avec home + un guide vide | ⬜ | ⬜ | |
-| T0.8 | Init Changesets (`pnpm changeset init`) | ⬜ | ⬜ | |
-| T0.9 | Playground Vue 3 + Vite dans `playground/` qui consomme le package en local | ⬜ | ⬜ | |
-| T0.10 | GitHub Actions skeleton : `ci.yml` avec lint + typecheck + test + build | ⬜ | ⬜ | |
-| T0.11 | PR template, issue templates, CODEOWNERS, CONTRIBUTING.md | ⬜ | ⬜ | |
-| T0.12 | README initial avec quickstart placeholder + badges | ⬜ | ⬜ | |
-| T0.13 | Husky + commitlint (conventional commits) en pre-commit | ⬜ | ⬜ | |
-| T0.14 | License MIT à la racine | ⬜ | ⬜ | |
+| T0.1 | Init monorepo pnpm + turborepo, structure `packages/editor`, `playground`, `docs` | ✅ | ⬜ | |
+| T0.2 | Config Biome (lint + format unifié), `biome.json` à la racine | ✅ | ⬜ | |
+| T0.3 | Config TypeScript strict avec `noUncheckedIndexedAccess`, `tsconfig.base.json` partagé | ✅ | ⬜ | |
+| T0.4 | Setup Vitest avec coverage v8, config dans `packages/editor` | ✅ | ⬜ | |
+| T0.5 | Setup Playwright avec projets Chromium/Firefox/WebKit | ✅ | ⬜ | |
+| T0.6 | Vite library mode pour `packages/editor` (ESM + CJS + dts) | ✅ | ⬜ | |
+| T0.7 | Squelette VitePress dans `docs/` avec home + un guide vide | ✅ | ⬜ | |
+| T0.8 | Init Changesets (`pnpm changeset init`) | ✅ | ⬜ | |
+| T0.9 | Playground Vue 3 + Vite dans `playground/` qui consomme le package en local | ✅ | ⬜ | |
+| T0.10 | GitHub Actions skeleton : `ci.yml` avec lint + typecheck + test + build | ✅ | ⬜ | |
+| T0.11 | PR template, issue templates, CODEOWNERS, CONTRIBUTING.md | ✅ | ⬜ | |
+| T0.12 | README initial avec quickstart placeholder + badges | ✅ | ⬜ | |
+| T0.13 | Husky + commitlint (conventional commits) en pre-commit | ✅ | ⬜ | |
+| T0.14 | License MIT à la racine | ✅ | ⬜ | |
 
 ---
 
