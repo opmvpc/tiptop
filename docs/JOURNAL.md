@@ -278,3 +278,35 @@
 - T1.8 : preset `cms` et registry d'extensions Tiptap.
 
 ---
+
+## [2026-05-21 00:07] — Session #7 — Codex
+
+### Tickets touchés
+- ✅ T1.7 — Composable `useEditor()` pour mode headless
+
+### Ce qui a été fait
+- Création de `packages/editor/src/composables/useEditor.ts`.
+- Export public de `useEditor` depuis `src/index.ts`.
+- Ajout de `UseEditorOptions` et `UseEditorReturn` explicites pour garder les declarations publiques lisibles.
+- Le composable expose adapter, refs de contenu/état, `mount`, `focus`, `blur`, `clear`, `getContent`, `setContent`, `destroy`.
+- Ajout de tests Vitest pour mount headless, état dérivé et sync `setContent`.
+
+### Bugs rencontrés et solutions
+- **Bug** : `vue-tsc` refusait d'inférer le type de retour exporté de `useEditor`.
+  - **Cause** : l'inférence incluait trop de détails Vue/Tiptap transitifs.
+  - **Solution** : ajout d'une interface explicite `UseEditorReturn`.
+  - **Fichier** : `packages/editor/src/composables/useEditor.ts`
+
+### Décisions hors-CDC
+- Le composable expose l'adapter interne via la propriété `editor`, typée `EditorAdapter`.
+  - **Justification** : le CDC montre `const { editor } = useEditor()`, mais la valeur reste l'abstraction interne et pas l'instance Tiptap brute.
+  - **Réversibilité** : renommer ou réduire cette propriété avant freeze API si l'ergonomie n'est pas bonne.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.8 : registry du preset `cms`.
+- T1.9 : layout `top` plus réaliste et responsive.
+
+---
