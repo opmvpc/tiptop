@@ -94,7 +94,10 @@ export class TiptapAdapter implements EditorAdapter {
     const editor = this.requireEditor()
 
     if (format === "json") {
-      return editor.getJSON() as Record<string, unknown>
+      return {
+        version: 1,
+        content: editor.getJSON() as Record<string, unknown>,
+      }
     }
 
     if (format === "markdown") {

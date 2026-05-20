@@ -161,3 +161,35 @@
 - T1.4 : renforcer le script no-leak pour scanner les declarations publiques de façon plus stricte.
 
 ---
+
+## [2026-05-20 23:58] — Session #4 — Codex
+
+### Tickets touchés
+- ✅ T1.3 — Types publics dans `src/types/public.ts`
+
+### Ce qui a été fait
+- Complétion des types publics avec JSDoc : presets, layouts, output, thème, locale, contenu, JSON opaque, props, API exposée, events, payloads, slots, autosave, sanitize, upload et validation lien.
+- Ajout de `EditorJSON` versionné sous la forme `{ version: 1, content }`.
+- Ajout de tests de contrat type-level pour les props, events, callbacks et absence d'escape hatch vers Tiptap.
+- Ajout d'un test source qui vérifie que `src/types/public.ts` n'importe pas `@tiptap/*`.
+- Ajustement de `TiptapAdapter.getContent("json")` pour retourner le wrapper opaque public.
+
+### Bugs rencontrés et solutions
+- **Bug** : le passage à `EditorJSON` opaque cassait le type de retour JSON de `TiptapAdapter`.
+  - **Cause** : `editor.getJSON()` retourne le document brut, alors que l'API publique expose un wrapper versionné.
+  - **Solution** : wrapping `{ version: 1, content: editor.getJSON() }`.
+  - **Fichier** : `packages/editor/src/adapters/TiptapAdapter.ts`
+
+### Décisions hors-CDC
+- Ajout de types publics pour les slots et messages i18n dès T1.3.
+  - **Justification** : ces surfaces sont déjà listées dans le CDC et doivent rester Tiptap-free dès maintenant.
+  - **Réversibilité** : ajuster ces interfaces pendant la phase `0.x`, avant freeze API.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.4 : renforcer `check-no-tiptap-leak` et l'intégrer à des tests automatisés.
+- T1.5/T1.6 : brancher `<Editor>` sur l'adapter et rendre le v-model HTML fonctionnel.
+
+---
