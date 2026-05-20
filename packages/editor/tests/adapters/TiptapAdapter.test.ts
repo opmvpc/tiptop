@@ -13,6 +13,7 @@ const mountAdapter = (content = "<p>Hello Tiptop</p>") => {
     editable: true,
     autofocus: false,
     placeholder: "Write something",
+    preset: "cms",
   })
 
   return { adapter, element }
@@ -81,12 +82,16 @@ describe("TiptapAdapter", () => {
     expect(destroyed).toBe(true)
   })
 
-  it("keeps unsupported Phase 1 commands disabled until their extensions exist", () => {
+  it("runs cms extension commands", () => {
     const { adapter } = mountAdapter()
 
-    expect(adapter.canRunCommand("underline")).toBe(false)
-    expect(adapter.canRunCommand("image")).toBe(false)
-    expect(adapter.canRunCommand("table")).toBe(false)
+    expect(adapter.canRunCommand("underline")).toBe(true)
+    adapter.runCommand("underline")
+    expect(adapter.isCommandActive("underline")).toBe(true)
+
+    expect(adapter.canRunCommand("image", { src: "https://example.com/image.jpg" })).toBe(true)
+    adapter.runCommand("image", { src: "https://example.com/image.jpg", alt: "Example image" })
+    expect(adapter.getContent()).toContain("https://example.com/image.jpg")
 
     adapter.destroy()
   })

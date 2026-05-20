@@ -57,6 +57,7 @@ export function useEditor(options: UseEditorOptions = {}): UseEditorReturn {
       editable: options.editable ?? true,
       autofocus: options.autofocus ?? false,
       placeholder: options.placeholder ?? "",
+      preset: options.preset ?? "cms",
     })
     isReady.value = true
     bumpState()

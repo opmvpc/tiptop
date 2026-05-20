@@ -1,4 +1,4 @@
-import type { EditorContent, EditorOutputFormat } from "../types/public"
+import type { EditorContent, EditorOutputFormat, EditorPreset } from "../types/public"
 
 export type EditorAdapterEventName = "change" | "focus" | "blur" | "ready" | "destroy"
 
@@ -46,6 +46,7 @@ export interface EditorAdapterMountOptions {
   editable: boolean
   autofocus: boolean | "start" | "end"
   placeholder: string
+  preset: EditorPreset
 }
 
 export interface EditorAdapterUpdateOptions {

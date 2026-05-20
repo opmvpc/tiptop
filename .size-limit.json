@@ -2,6 +2,24 @@
   {
     "name": "editor cms baseline",
     "path": "packages/editor/dist/index.mjs",
+    "ignore": [
+      "@tiptap/core",
+      "@tiptap/extension-character-count",
+      "@tiptap/extension-code-block-lowlight",
+      "@tiptap/extension-image",
+      "@tiptap/extension-link",
+      "@tiptap/extension-placeholder",
+      "@tiptap/extension-table",
+      "@tiptap/extension-table-cell",
+      "@tiptap/extension-table-header",
+      "@tiptap/extension-table-row",
+      "@tiptap/extension-text-align",
+      "@tiptap/extension-underline",
+      "@tiptap/pm",
+      "@tiptap/starter-kit",
+      "lowlight",
+      "vue"
+    ],
     "limit": "110 KB"
   }
 ]

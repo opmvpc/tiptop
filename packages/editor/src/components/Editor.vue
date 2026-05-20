@@ -96,6 +96,7 @@ onMounted(() => {
     editable: isEditable.value,
     autofocus: props.autofocus,
     placeholder: props.placeholder,
+    preset: props.preset,
   })
 
   isMounted.value = true

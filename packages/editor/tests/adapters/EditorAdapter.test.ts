@@ -57,6 +57,7 @@ describe("EditorAdapter", () => {
       editable: true,
       autofocus: false,
       placeholder: "",
+      preset: "cms",
     })
 
     expect(adapter.getContent()).toBe("Hello Tiptop")
