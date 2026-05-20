@@ -228,3 +228,53 @@
 - T1.6 : rendre le v-model HTML bidirectionnel testable.
 
 ---
+
+## [2026-05-21 00:05] — Session #6 — Codex
+
+### Tickets touchés
+- ✅ T1.5 — Composant `<Editor>` Vue 3 avec `defineExpose`
+- ✅ T1.6 — v-model bidirectionnel HTML
+
+### Ce qui a été fait
+- Branchement de `<Editor>` sur `TiptapAdapter`.
+- Ajout de `defineEmits` typé pour `update:modelValue`, `change`, `focus`, `blur`, `ready`.
+- Exposition de `EditorAPI` via `defineExpose`.
+- Sync bidirectionnelle HTML : props `modelValue` vers adapter et adapter/API vers `update:modelValue`.
+- Gestion de `disabled/editable` et `placeholder` via `updateOptions`.
+- Ajout de tests component pour ready, API exposée, absence d'escape hatch Tiptap, v-model, sync externe et disabled.
+- Playground enrichi avec affichage de la sortie HTML.
+- E2E Playwright cross-browser qui tape dans le contenteditable et vérifie la sortie v-model.
+- Externalisation de tous les imports `@tiptap/*` dans Vite library mode.
+
+### Bugs rencontrés et solutions
+- **Bug** : l'event `ready` n'était pas observé de façon fiable via le callback interne Tiptap.
+  - **Cause** : timing d'initialisation Tiptap vs listeners de composant.
+  - **Solution** : émission de `ready` côté composant immédiatement après `adapter.mount()`.
+  - **Fichier** : `packages/editor/src/components/Editor.vue`
+
+- **Bug** : le bundle lib incluait Tiptap et montait à environ 303 kB.
+  - **Cause** : `@tiptap/starter-kit` n'était pas externalisé par la config Vite.
+  - **Solution** : externalisation de tous les modules `@tiptap/*`.
+  - **Fichier** : `packages/editor/vite.config.ts`
+
+- **Bug** : `pnpm size` échouait avec le budget placeholder de 20 kB.
+  - **Cause** : Size Limit mesure la taille avec dépendances, alors que le budget CDC `cms` est 110 kB.
+  - **Solution** : alignement du budget baseline sur 110 kB.
+  - **Fichier** : `.size-limit.json`
+
+### Décisions hors-CDC
+- T1.5 et T1.6 ont été implémentés ensemble.
+  - **Justification** : le composant branché sur l'adapter n'est réellement vérifiable que via le flux v-model.
+  - **Réversibilité** : les commits/PR restent isolés dans une branche dédiée T1.5/T1.6.
+- Le playground affiche temporairement la sortie HTML sous l'éditeur.
+  - **Justification** : rend le flux v-model vérifiable par E2E sans instrumentation interne.
+  - **Réversibilité** : remplacer par une UI de playground plus riche en T1.24.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.7 : composable `useEditor()` pour mode headless.
+- T1.8 : preset `cms` et registry d'extensions Tiptap.
+
+---

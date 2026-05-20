@@ -26,7 +26,7 @@ export default defineConfig({
       fileName: (format) => (format === "es" ? "index.mjs" : "index.cjs"),
     },
     rollupOptions: {
-      external: ["vue", "@tiptap/core", "@tiptap/vue-3"],
+      external: [/^@tiptap\//, "vue"],
       output: {
         exports: "named",
         globals: {

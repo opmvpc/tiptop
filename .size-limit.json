@@ -1,7 +1,7 @@
 [
   {
-    "name": "editor",
+    "name": "editor cms baseline",
     "path": "packages/editor/dist/index.mjs",
-    "limit": "20 KB"
+    "limit": "110 KB"
   }
 ]
