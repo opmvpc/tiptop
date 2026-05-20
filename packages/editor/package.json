@@ -30,6 +30,7 @@
   },
   "peerDependencies": {
     "@tiptap/core": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
     "@tiptap/vue-3": "^3.0.0",
     "vue": "^3.4.0"
   },
@@ -41,5 +42,8 @@
       "optional": true
     }
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@tiptap/core": "3.23.5",
+    "@tiptap/starter-kit": "3.23.5"
+  }
 }
