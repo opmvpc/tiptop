@@ -87,4 +87,19 @@ describe("Editor", () => {
     expect(api.getContent()).toBe("<p>Hello Tiptop</p>")
     expect(wrapper.find("[contenteditable='false']").exists()).toBe(true)
   })
+
+  it("renders the top toolbar buttons", async () => {
+    const wrapper = mount(Editor, {
+      props: {
+        modelValue: "<p>Hello Tiptop</p>",
+        layout: "top",
+      },
+    })
+
+    await flushEditor()
+
+    expect(wrapper.find("button[aria-label='Bold']").exists()).toBe(true)
+    expect(wrapper.find("button[aria-label='Heading 1']").exists()).toBe(true)
+    expect(wrapper.find("button[aria-label='Bullet list']").exists()).toBe(true)
+  })
 })

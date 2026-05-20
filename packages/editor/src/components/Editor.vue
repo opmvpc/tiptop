@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import type { EditorAdapterChangePayload } from "../adapters/EditorAdapter"
 import { TiptapAdapter } from "../adapters/TiptapAdapter"
 import type { EditorAPI, EditorChangePayload, EditorContent, EditorProps } from "../types/public"
+import { topToolbarItems } from "./toolbarItems"
 
 const props = withDefaults(defineProps<EditorProps>(), {
   modelValue: "",
@@ -31,10 +32,38 @@ const editorElement = ref<HTMLElement | null>(null)
 const adapter = new TiptapAdapter()
 const isMounted = ref(false)
 const isApplyingExternalContent = ref(false)
+const stateVersion = ref(0)
+const toolbarItems = topToolbarItems
 
 const isEditable = computed(() => props.editable && !props.disabled)
 
 const getAdapterContent = () => adapter.getContent(props.output)
+
+const refreshState = () => {
+  stateVersion.value += 1
+}
+
+const isToolbarItemActive = (item: (typeof topToolbarItems)[number]) => {
+  stateVersion.value
+  return isMounted.value ? adapter.isCommandActive(item.command, item.payload) : false
+}
+
+const canRunToolbarItem = (item: (typeof topToolbarItems)[number]) => {
+  stateVersion.value
+  return isMounted.value && isEditable.value
+    ? adapter.canRunCommand(item.command, item.payload)
+    : false
+}
+
+const runToolbarItem = (item: (typeof topToolbarItems)[number]) => {
+  if (!canRunToolbarItem(item)) {
+    return
+  }
+
+  adapter.runCommand(item.command, item.payload)
+  emitCurrentContent()
+  refreshState()
+}
 
 const emitCurrentContent = (changePayload?: EditorAdapterChangePayload) => {
   const content = changePayload?.content ?? getAdapterContent()
@@ -80,6 +109,7 @@ adapter.on("change", (payload) => {
   }
 
   emitCurrentContent(payload)
+  refreshState()
 })
 adapter.on("focus", (event) => emit("focus", event))
 adapter.on("blur", (event) => emit("blur", event))
@@ -100,6 +130,7 @@ onMounted(() => {
   })
 
   isMounted.value = true
+  refreshState()
   emit("ready", api)
 })
 
@@ -124,6 +155,7 @@ watch(
 watch(isEditable, (editable) => {
   if (isMounted.value) {
     adapter.updateOptions({ editable })
+    refreshState()
   }
 })
 
@@ -141,8 +173,21 @@ defineExpose(api)
 
 <template>
   <div class="tiptop-editor" :data-editor-theme="theme">
-    <div v-if="layout !== 'none'" class="tiptop-editor__toolbar" role="toolbar">
-      <span class="tiptop-editor__toolbar-placeholder">Tiptop</span>
+    <div v-if="layout === 'top'" class="tiptop-editor__toolbar" role="toolbar" aria-label="Editor toolbar">
+      <button
+        v-for="item in toolbarItems"
+        :key="item.id"
+        class="tiptop-editor__toolbar-button"
+        :class="{ 'tiptop-editor__toolbar-button--active': isToolbarItemActive(item) }"
+        type="button"
+        :title="item.title"
+        :aria-label="item.title"
+        :aria-pressed="isToolbarItemActive(item)"
+        :disabled="!canRunToolbarItem(item)"
+        @click="runToolbarItem(item)"
+      >
+        {{ item.label }}
+      </button>
     </div>
     <div class="tiptop-editor__surface">
       <div ref="editorElement" class="tiptop-editor__content" />
