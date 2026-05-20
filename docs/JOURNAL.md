@@ -117,3 +117,47 @@
 - Puis consolider T1.3 : types publics complets avec JSDoc.
 
 ---
+
+## [2026-05-20 23:50] — Session #3 — Codex
+
+### Tickets touchés
+- ✅ T1.2 — Implémentation `TiptapAdapter` qui wrap Tiptap v3
+
+### Ce qui a été fait
+- Installation de `@tiptap/core@3.23.5` et `@tiptap/starter-kit@3.23.5` pour l'implémentation interne.
+- Ajout de `@tiptap/starter-kit` en peer dependency car l'adapter l'importe au runtime.
+- Création de `packages/editor/src/adapters/TiptapAdapter.ts`.
+- Implémentation du lifecycle Tiptap (`mount`, `updateOptions`, `destroy`), du contenu HTML/JSON, de l'état dérivé, des events internes et des commandes StarterKit supportées.
+- Ajout de tests Vitest couvrant mount/content/state/commands/events et les commandes volontairement désactivées tant que leurs extensions ne sont pas branchées.
+
+### Bugs rencontrés et solutions
+- **Bug** : le type `content` d'initialisation Tiptap est plus strict que le type accepté par `setContent`.
+  - **Cause** : `setContent` accepte aussi des types ProseMirror internes, pas l'option `content` du constructeur.
+  - **Solution** : utilisation du type `Content` exporté par `@tiptap/core` pour normaliser l'entrée publique interne.
+  - **Fichier** : `packages/editor/src/adapters/TiptapAdapter.ts`
+
+- **Bug** : un test vérifiait que la propriété privée `editor` n'existait pas au runtime.
+  - **Cause** : `private` TypeScript n'est pas une garantie d'absence de propriété JavaScript.
+  - **Solution** : le test vérifie plutôt l'absence d'une méthode publique de fuite (`getTiptapEditor`).
+  - **Fichier** : `packages/editor/tests/adapters/TiptapAdapter.test.ts`
+
+- **Bug** : lancer `pnpm test` et `pnpm build` en parallèle peut provoquer un `EPERM` sur `dist/index.cjs` sous Windows.
+  - **Cause** : deux builds Vite concurrents tentent de vider/écrire le même dossier `dist`.
+  - **Solution** : relancer les gates en séquentiel pour valider; éviter de paralléliser deux commandes qui écrivent `dist`.
+
+### Décisions hors-CDC
+- `TiptapAdapter` utilise temporairement `StarterKit` directement.
+  - **Justification** : T1.2 a besoin d'un schéma Tiptap fonctionnel avant le registry de presets T1.8.
+  - **Réversibilité** : déplacer la composition d'extensions vers le preset `cms` quand T1.8 sera implémenté.
+- Les commandes `underline`, `link`, `image`, `table` et `textAlign` retournent `false` tant que leurs extensions ne sont pas intégrées.
+  - **Justification** : éviter d'exposer un état actif ou exécutable mensonger avant les tickets toolbar/preset concernés.
+  - **Réversibilité** : activer chaque commande au moment où l'extension correspondante est ajoutée.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.3 : compléter les types publics (`EditorAPI`, props, events, payloads) avec JSDoc.
+- T1.4 : renforcer le script no-leak pour scanner les declarations publiques de façon plus stricte.
+
+---
