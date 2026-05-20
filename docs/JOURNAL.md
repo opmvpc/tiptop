@@ -193,3 +193,38 @@
 - T1.5/T1.6 : brancher `<Editor>` sur l'adapter et rendre le v-model HTML fonctionnel.
 
 ---
+
+## [2026-05-21 00:01] — Session #5 — Codex
+
+### Tickets touchés
+- ✅ T1.4 — Script CI `check-no-tiptap-leak`
+
+### Ce qui a été fait
+- Extraction de la logique no-leak dans `scripts/check-no-tiptap-leak-core.mjs`.
+- Ajout d'une déclaration `.d.mts` pour tester le module depuis TypeScript.
+- Le script suit maintenant le graphe de déclarations publiques depuis `dist/index.d.ts`.
+- Les commentaires JSDoc sont ignorés pour éviter les faux positifs quand la doc mentionne Tiptap.
+- Ajout de tests Vitest couvrant : declarations propres, fuite `@tiptap/*`, declarations internes non atteignables, commentaires contenant "Tiptap".
+
+### Bugs rencontrés et solutions
+- **Bug** : TypeScript ne trouvait pas de déclaration pour le module `.mjs` importé dans les tests.
+  - **Cause** : un module `.mjs` doit être accompagné d'une déclaration `.d.mts` pour cette résolution.
+  - **Solution** : ajout de `check-no-tiptap-leak-core.d.mts`.
+
+- **Bug** : la première version stricte signalait les commentaires publics et `dist/adapters/TiptapAdapter.d.ts`.
+  - **Cause** : scan récursif de tout `dist` et recherche brute de mots.
+  - **Solution** : scan du graphe public atteignable depuis `index.d.ts` et suppression des commentaires avant matching.
+
+### Décisions hors-CDC
+- Le no-leak scanne les déclarations publiques atteignables plutôt que tous les `.d.ts` générés.
+  - **Justification** : les déclarations internes peuvent exister dans `dist` sans être exportées par le package; le risque à bloquer est la fuite dans l'API publique importable.
+  - **Réversibilité** : rendre le build dts plus strict plus tard en excluant physiquement les declarations internes.
+
+### Questions ouvertes pour Thibault
+- Aucune nouvelle question.
+
+### Prochaine session
+- T1.5 : connecter `<Editor>` à `TiptapAdapter` avec `defineExpose`.
+- T1.6 : rendre le v-model HTML bidirectionnel testable.
+
+---
